@@ -88,6 +88,12 @@ Customer-facing explanation:
 
 > This is the same runtime enforcement model, but for a Linux VM or host process instead of a container. It demonstrates that Starlight-managed nodes/VMs can get policy-based process controls without Kubernetes.
 
+## CaraSoft Lab02 test status
+
+Live Lab02 testing verified the Linux VM/host policy path with real KubeArmor enforcement and `MatchedHostPolicy` logs. Standalone Podman container-internal enforcement did not verify: KubeArmor accepted the policies, but the tested blocked path inside the container still executed and no container alert was emitted.
+
+See: `docs/lab02-test-results.md`.
+
 ## Windows VM-agent status
 
 Short version: upstream Windows support is in progress, not generally available as a finished KubeArmor VM agent.

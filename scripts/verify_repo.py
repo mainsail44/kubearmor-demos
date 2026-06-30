@@ -4,6 +4,7 @@ from pathlib import Path
 required = [
     'README.md',
     'docs/windows-vm-agent-status.md',
+    'docs/lab02-test-results.md',
     'containers/app/Containerfile',
     'containers/policies/block-container-demo-tool-hostpolicy.yaml',
     'vm/policies/block-vm-demo-tool-hostpolicy.yaml',
@@ -50,6 +51,12 @@ checks = {
         'Support Windows for KubeArmor',
         'open',
         'not generally available',
+    ],
+    'docs/lab02-test-results.md': [
+        'VM_POLICY_VERIFIED',
+        'CONTAINER_POLICY_NOT_VERIFIED',
+        'MatchedHostPolicy',
+        'hsp-block-uptime-demo',
     ],
 }
 for path, needles in checks.items():
