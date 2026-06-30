@@ -1,0 +1,15 @@
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: block-nginx-package-managers
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: kubearmor-demo-nginx
+  process:
+    matchPaths:
+      - path: /usr/bin/apt
+      - path: /usr/bin/apt-get
+      - path: /usr/bin/dpkg
+  action: Block

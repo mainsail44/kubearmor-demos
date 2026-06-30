@@ -1,0 +1,5 @@
+# local scratch
+.env
+*.log
+.kube/
+.DS_Store
