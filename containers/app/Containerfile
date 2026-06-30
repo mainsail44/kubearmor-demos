@@ -1,0 +1,6 @@
+FROM docker.io/library/alpine:3.20
+RUN mkdir -p /demo && \
+    printf '#!/bin/sh\necho allowed container tool executed\n' > /demo/allowed-tool && \
+    printf '#!/bin/sh\necho blocked container tool should not execute if KubeArmor policy is active\n' > /demo/blocked-tool && \
+    chmod +x /demo/allowed-tool /demo/blocked-tool
+CMD ["/bin/sh", "-c", "while true; do sleep 3600; done"]
